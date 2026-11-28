@@ -74,6 +74,7 @@ def check_word_bank(page):
     expect(selects.nth(1)).to_have_value(correct[0])
     page.locator("#match-check").click()
     expect(page.locator("#match-result")).to_have_count(0)
+    expect(page.locator("#match-questions .match-explanation")).to_have_count(0)
     expect(page.locator("#match-message")).to_contain_text("still needs a match")
 
     # A half-filled worksheet must survive a reload with both the bank and rows in order.
@@ -87,6 +88,15 @@ def check_word_bank(page):
     page.locator("#match-check").click()
     expect(page.locator("#match-result")).to_contain_text("3 of 5 correct")
     expect(page.locator("#match-questions .incorrect")).to_have_count(2)
+    expect(page.locator("#match-questions .match-why")).to_have_count(5)
+    expect(page.locator("#match-questions .match-why-not")).to_have_count(2)
+    expect(page.locator("#match-questions .correct .match-why")).to_have_count(3)
+    expect(page.locator("#match-questions .correct .match-why-not")).to_have_count(0)
+    for i in range(5):
+        row = page.locator("#match-questions .match-row").nth(i)
+        expect(row.locator(".match-why")).to_contain_text("Why " + correct[i] + " fits:")
+        if i < 2:
+            expect(row.locator(".match-why-not")).to_contain_text("Why your choice (" + correct[1-i] + ") does not fit:")
     page.reload()
     expect(page.locator("#match-result")).to_contain_text("3 of 5 correct")
     page.locator("#match-retry").click()
@@ -97,6 +107,8 @@ def check_word_bank(page):
         selects.nth(i).select_option(answers[definition])
     page.locator("#match-check").click()
     expect(page.locator("#match-result")).to_contain_text("2 of 2 correct")
+    expect(page.locator("#match-questions .match-why")).to_have_count(2)
+    expect(page.locator("#match-questions .match-why-not")).to_have_count(0)
 
     size.select_option("10")
     expect(prompts).to_have_count(10)

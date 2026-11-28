@@ -360,3 +360,10 @@ footer{color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding
   }
   #review-nav-count:not(:empty) { font-size: 11px; padding: 1px 4px; }
 }
+
+/* Feedback is revealed only after the full worksheet is checked. */
+.match-explanation { display:grid; gap:6px; margin-top:12px; padding:12px 14px; background:#edf3e9; border:1px solid #c5d5c4; border-radius:8px; color:#254e35; overflow-wrap:anywhere; }
+.match-explanation p { margin:0; line-height:1.5; font-size:14px; }
+.match-row.incorrect .match-explanation { background:#fbf0e7; border-color:#e2c7b8; color:#713923; }
+.match-explanation .match-why, .match-explanation .match-why-not { color:var(--ink); }
+.match-explanation b { font-weight:650; }
